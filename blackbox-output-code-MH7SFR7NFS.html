@@ -1,0 +1,439 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>متجر تقارير سوبر | BTEC</title>
+    <!-- استدعاء خط عربي جميل من جوجل -->
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700;900&display=swap" rel="stylesheet">
+    <!-- أيقونات FontAwesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    
+    <style>
+        :root {
+            --primary-color: #000000; /* لون أسود فخم */
+            --accent-color: #ffd700; /* لون ذهبي */
+            --text-color: #333;
+            --bg-light: #f9f9f9;
+            --card-bg: #ffffff;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Cairo', sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-light);
+            color: var(--text-color);
+            line-height: 1.6;
+        }
+
+        /* تنسيق الهيدر */
+        header {
+            background-color: var(--primary-color);
+            box-shadow: 0 2px 10px rgba(0,0,0,0.2);
+            padding: 1rem 5%;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: 900;
+            color: var(--accent-color);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .contact-btn {
+            background-color: var(--accent-color);
+            color: var(--primary-color);
+            padding: 0.5rem 1.2rem;
+            text-decoration: none;
+            border-radius: 50px;
+            font-weight: bold;
+            transition: 0.3s;
+            font-size: 0.9rem;
+        }
+
+        .contact-btn:hover {
+            background-color: white;
+            transform: scale(1.05);
+        }
+
+        /* قسم الترحيب */
+        .hero {
+            text-align: center;
+            padding: 5rem 1rem;
+            background: linear-gradient(rgba(0,0,0,0.8), rgba(0,0,0,0.8)), url('https://source.unsplash.com/random/1600x900/?engineering,technology');
+            background-size: cover;
+            background-position: center;
+            color: white;
+            min-height: 60vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .hero h1 {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            color: var(--accent-color);
+        }
+
+        .hero p {
+            font-size: 1.3rem;
+            margin-bottom: 2rem;
+            max-width: 600px;
+        }
+
+        .hero-btn {
+            background-color: var(--accent-color);
+            color: var(--primary-color);
+            padding: 1rem 2rem;
+            text-decoration: none;
+            border-radius: 5px;
+            font-weight: bold;
+            font-size: 1.1rem;
+            transition: 0.3s;
+        }
+
+        .hero-btn:hover {
+            background-color: white;
+            color: var(--primary-color);
+        }
+
+        /* قسم المنتجات */
+        .products-section {
+            padding: 4rem 5%;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 3rem;
+            color: var(--primary-color);
+            font-size: 2rem;
+            font-weight: 900;
+        }
+
+        .section-title span {
+            color: var(--accent-color);
+        }
+
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+        }
+
+        .product-card {
+            background: var(--card-bg);
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            transition: transform 0.3s;
+            display: flex;
+            flex-direction: column;
+            border: 1px solid #eee;
+            position: relative;
+        }
+
+        .product-card:hover {
+            transform: translateY(-10px);
+            border-color: var(--accent-color);
+        }
+
+        .super-badge {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            background-color: var(--accent-color);
+            color: var(--primary-color);
+            padding: 5px 10px;
+            border-radius: 5px;
+            font-weight: bold;
+            font-size: 0.8rem;
+            z-index: 10;
+        }
+
+        .product-image {
+            height: 180px;
+            background: linear-gradient(45deg, #111, #333);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--accent-color);
+            font-size: 3.5rem;
+        }
+
+        .product-info {
+            padding: 1.5rem;
+            flex-grow: 1;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .product-title {
+            font-size: 1.3rem;
+            font-weight: 900;
+            margin-bottom: 0.5rem;
+            color: var(--primary-color);
+        }
+
+        .product-desc {
+            font-size: 0.9rem;
+            color: #555;
+            margin-bottom: 1rem;
+            flex-grow: 1;
+        }
+
+        .product-price {
+            font-size: 1.4rem;
+            color: var(--primary-color);
+            font-weight: 900;
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .buy-btn {
+            background-color: #25D366; /* لون واتساب */
+            color: white;
+            border: none;
+            padding: 1rem;
+            width: 100%;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 1.1rem;
+            font-weight: bold;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            text-decoration: none;
+            transition: 0.3s;
+            box-shadow: 0 4px 10px rgba(37, 211, 102, 0.3);
+        }
+
+        .buy-btn:hover {
+            background-color: #1ebc57;
+            transform: scale(1.02);
+        }
+
+        /* الفوتر */
+        footer {
+            background-color: var(--primary-color);
+            color: white;
+            padding: 4rem 5%;
+            text-align: center;
+            margin-top: 4rem;
+            border-top: 5px solid var(--accent-color);
+        }
+
+        .social-links {
+            margin: 2rem 0;
+        }
+
+        .social-links a {
+            color: white;
+            font-size: 2rem;
+            margin: 0 15px;
+            transition: 0.3s;
+            display: inline-block;
+        }
+
+        .social-links a:hover {
+            color: var(--accent-color);
+            transform: translateY(-5px);
+        }
+
+        .contact-info p {
+            margin: 0.5rem 0;
+            font-size: 1.2rem;
+        }
+        
+        .contact-info a {
+            color: var(--accent-color);
+            text-decoration: none;
+        }
+
+        /* استجابة للهاتف */
+        @media (max-width: 768px) {
+            .hero h1 { font-size: 2rem; }
+            .products-grid { grid-template-columns: 1fr; }
+            .logo { font-size: 1.4rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- الهيدر -->
+    <header>
+        <div class="logo">BTEC <span style="color:white; font-size:0.8em;">SUPER</span></div>
+        <a href="https://wa.me/962780827832" class="contact-btn">
+            <i class="fab fa-whatsapp"></i> تواصل معنا
+        </a>
+    </header>
+
+    <!-- قسم الترحيب -->
+    <section class="hero">
+        <h1>تقارير سوبر (Super Reports)</h1>
+        <p>أفضل تقارير الهندسة و IT لفل 1-4. جودة فائقة، دقة متناهية.</p>
+        <a href="#products" class="hero-btn">تصفح التقارير</a>
+    </section>
+
+    <!-- قسم المنتجات -->
+    <section id="products" class="products-section">
+        <h2 class="section-title">تقارير <span>الهندسة و IT</span></h2>
+        
+        <div class="products-grid">
+            
+            <!-- تقارير الهندسة -->
+            <div class="product-card">
+                <div class="super-badge">هندسة</div>
+                <div class="product-image">
+                    <i class="fas fa-hard-hat"></i>
+                </div>
+                <div class="product-info">
+                    <h3 class="product-title">تقرير هندسة لفل 1</h3>
+                    <p class="product-desc">أساسيات الهندسة وعلوم المواد للمرحلة الأولى.</p>
+                    <div class="product-price">15.00 $</div>
+                    <a href="#" onclick="orderProduct('تقرير هندسة لفل 1')" class="buy-btn">
+                        <i class="fab fa-whatsapp"></i> اطلب الآن
+                    </a>
+                </div>
+            </div>
+
+            <div class="product-card">
+                <div class="super-badge">هندسة</div>
+                <div class="product-image">
+                    <i class="fas fa-drafting-compass"></i>
+                </div>
+                <div class="product-info">
+                    <h3 class="product-title">تقرير هندسة لفل 2</h3>
+                    <p class="product-desc">الديناميكا والرسوم الهندسية للمرحلة الثانية.</p>
+                    <div class="product-price">15.00 $</div>
+                    <a href="#" onclick="orderProduct('تقرير هندسة لفل 2')" class="buy-btn">
+                        <i class="fab fa-whatsapp"></i> اطلب الآن
+                    </a>
+                </div>
+            </div>
+
+            <div class="product-card">
+                <div class="super-badge">هندسة</div>
+                <div class="product-image">
+                    <i class="fas fa-cogs"></i>
+                </div>
+                <div class="product-info">
+                    <h3 class="product-title">تقرير هندسة لفل 3</h3>
+                    <p class="product-desc">التصميم الميكانيكي وأنظمة التحكم للمرحلة الثالثة.</p>
+                    <div class="product-price">20.00 $</div>
+                    <a href="#" onclick="orderProduct('تقرير هندسة لفل 3')" class="buy-btn">
+                        <i class="fab fa-whatsapp"></i> اطلب الآن
+                    </a>
+                </div>
+            </div>
+
+            <div class="product-card">
+                <div class="super-badge">هندسة</div>
+                <div class="product-image">
+                    <i class="fas fa-project-diagram"></i>
+                </div>
+                <div class="product-info">
+                    <h3 class="product-title">تقرير هندسة لفل 4</h3>
+                    <p class="product-desc">المشاريع النهائية وإدارة الأعمال الهندسية.</p>
+                    <div class="product-price">25.00 $</div>
+                    <a href="#" onclick="orderProduct('تقرير هندسة لفل 4')" class="buy-btn">
+                        <i class="fab fa-whatsapp"></i> اطلب الآن
+                    </a>
+                </div>
+            </div>
+
+            <!-- تقارير IT -->
+            <div class="product-card">
+                <div class="super-badge">IT</div>
+                <div class="product-image">
+                    <i class="fas fa-laptop-code"></i>
+                </div>
+                <div class="product-info">
+                    <h3 class="product-title">IT لفل 1</h3>
+                    <p class="product-desc">أساسيات البرمجة وهياكل البيانات.</p>
+                    <div class="product-price">15.00 $</div>
+                    <a href="#" onclick="orderProduct('IT لفل 1')" class="buy-btn">
+                        <i class="fab fa-whatsapp"></i> اطلب الآن
+                    </a>
+                </div>
+            </div>
+
+            <div class="product-card">
+                <div class="super-badge">IT</div>
+                <div class="product-image">
+                    <i class="fas fa-database"></i>
+                </div>
+                <div class="product-info">
+                    <h3 class="product-title">IT لفل 2</h3>
+                    <p class="product-desc">قواعد البيانات وأنظمة التشغيل.</p>
+                    <div class="product-price">15.00 $</div>
+                    <a href="#" onclick="orderProduct('IT لفل 2')" class="buy-btn">
+                        <i class="fab fa-whatsapp"></i> اطلب الآن
+                    </a>
+                </div>
+            </div>
+
+            <div class="product-card">
+                <div class="super-badge">IT</div>
+                <div class="product-image">
+                    <i class="fas fa-network-wired"></i>
+                </div>
+                <div class="product-info">
+                    <h3 class="product-title">IT لفل 3</h3>
+                    <p class="product-desc">شبكات الحاسوب والأمن السيبراني.</p>
+                    <div class="product-price">20.00 $</div>
+                    <a href="#" onclick="orderProduct('IT لفل 3')" class="buy-btn">
+                        <i class="fab fa-whatsapp"></i> اطلب الآن
+                    </a>
+                </div>
+            </div>
+
+            <div class="product-card">
+                <div class="super-badge">IT</div>
+                <div class="product-image">
+                    <i class="fas fa-server"></i>
+                </div>
+                <div class="product-info">
+                    <h3 class="product-title">IT لفل 4</h3>
+                    <p class="product-desc">تطوير الويب المتقدم والذكاء الاصطناعي.</p>
+                    <div class="product-price">25.00 $</div>
+                    <a href="#" onclick="orderProduct('IT لفل 4')" class="buy-btn">
+                        <i class="fab fa-whatsapp"></i> اطلب الآن
+                    </a>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- الفوتر -->
+    <footer>
+        <h2>تواصل معنا مباشرة</h2>
+        <div class="contact-info">
+            <p><i class="fas fa-phone-alt"></i> الهاتف: <a href="tel:+962780827832">+962 78 082 7832</a></p>
+            <p><i class="fab fa-instagram"></i> انستقرام: <a href="https://instagram.com/btec281" target="_blank">@btec281</a></p>
+        </div>
+
+        <div class="social-links">
+            <a href="https://instagram.com/btec281" target="_blank" title="Instagram"><i class="fab fa-instagram"></i></a>
+            <a href="https://wa.me/962780827832" target="_blank" title="WhatsApp"><i class="fab fa-whatsapp"></i></a>
+            <a href="#" title="Facebook"><i class="fab fa-facebook"></i></a>
+        </div>
+
+        <p style="font-size: 0.8rem; opacity: 0.7;">&copy; 20
